@@ -1,0 +1,150 @@
+<!doctype html>
+<html
+  lang="en"
+  th:replace="~{layout/layout ::parent(~{::title},~{::#content},~{::link},~{::script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <title>Reports & Analytics</title>
+  </head>
+  <body>
+    <!-- Page content -->
+    <div id="content">
+      <div class="container-lg">
+        <div class="page-header d-print-none mb-4">
+          <div class="row align-items-center">
+            <div class="col">
+              <h2 class="page-title">
+                <i class="bi bi-graph-up"></i> Reports & Analytics
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-wrapper">
+        <div class="container-lg">
+          <div class="row row-deck row-cards">
+            <!-- Sales Reports -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-cash-coin" style="font-size: 2.5rem; color: #0d6efd;"></i>
+                  </div>
+                  <h3 class="card-title text-center">Sales Reports</h3>
+                  <p class="text-muted text-center">View sales revenue and transaction data</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-primary" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stock & Inventory Reports -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-diagram-3" style="font-size: 2.5rem; color: #198754;"></i>
+                  </div>
+                  <h3 class="card-title text-center">Stock & Inventory</h3>
+                  <p class="text-muted text-center">Detailed inventory analytics and trends</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-success" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- User Activity -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-activity" style="font-size: 2.5rem; color: #ffc107;"></i>
+                  </div>
+                  <h3 class="card-title text-center">User Activity</h3>
+                  <p class="text-muted text-center">Monitor user behavior and engagement</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-warning" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Books Report -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-book" style="font-size: 2.5rem; color: #dc3545;"></i>
+                  </div>
+                  <h3 class="card-title text-center">Top Books</h3>
+                  <p class="text-muted text-center">Best-selling and most viewed books</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-danger" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Insights -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-people" style="font-size: 2.5rem; color: #6f42c1;"></i>
+                  </div>
+                  <h3 class="card-title text-center">Customer Insights</h3>
+                  <p class="text-muted text-center">User demographics and preferences</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-purple" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Financial Reports -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-pie-chart" style="font-size: 2.5rem; color: #17a2b8;"></i>
+                  </div>
+                  <h3 class="card-title text-center">Financial Reports</h3>
+                  <p class="text-muted text-center">Revenue, expenses, and profit analysis</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-info" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      console.log("Reports & Analytics Page");
+    </script>
+  </body>
+</html>

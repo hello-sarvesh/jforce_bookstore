@@ -1,44 +1,89 @@
-<!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sidebar</title>
-  </head>
-  <body>
-    <th:block th:fragment="sidebar">
-      <div class="sidebar sidebar-dark sidebar-fixed" id="sidebar">
-        <div class="sidebar-brand d-none d-md-flex">
-          <span class="sidebar-brand-full">Admin Book Store</span>
-        </div>
+<div th:fragment="sidebar">
+  <div class="sidebar sidebar-dark sidebar-fixed" id="sidebar">
+    <div class="sidebar-brand d-none d-md-flex">
+      <span class="sidebar-brand-full">Admin Book Store</span>
+    </div>
 
-        <ul class="sidebar-nav" data-coreui="navigation">
-          <li class="nav-item">
-            <a class="nav-link" th:href="@{/}">
-              <i class="nav-icon cil-speedometer"></i>
-              Cetalog Management
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" th:href="@{/}">
-              <i class="nav-icon cil-speedometer"></i>
-              User Management
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" th:href="@{/}">
-              <i class="nav-icon cil-speedometer"></i>
-              Inventory Management
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" th:href="@{/}">
-              <i class="nav-icon cil-speedometer"></i>
-              Reports
-            </a>
-          </li>
-        </ul>
-      </div>
-    </th:block>
-  </body>
-</html>
+    <ul class="sidebar-nav" data-coreui="navigation">
+      <li class="nav-title">Catalog Management</li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/books}">
+          <i class="nav-icon cil-library"></i>
+          Book Management
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/books/new}">
+          <i class="nav-icon cil-note-add"></i>
+          Add New Book
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/catalog}">
+          <i class="nav-icon cil-list"></i>
+          Categories & Collections
+        </a>
+      </li>
+
+      <li class="nav-title">User Management</li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/user-management}">
+          <i class="nav-icon cil-user"></i>
+          User List
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/user-management}">
+          <i class="nav-icon cil-people"></i>
+          Roles & Permissions
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/user-management/new}">
+          <i class="nav-icon cil-user-follow"></i>
+          New User
+        </a>
+      </li>
+
+      <li class="nav-title">Inventory Management</li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/inventory}">
+          <i class="nav-icon cil-basket"></i>
+          Stock Control
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/inventory}">
+          <i class="nav-icon cil-truck"></i>
+          Supplier Management
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/inventory}">
+          <i class="nav-icon cil-calculator"></i>
+          Orders & Reorders
+        </a>
+      </li>
+
+      <li class="nav-title">Reports</li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/reports}">
+          <i class="nav-icon cil-chart-pie"></i>
+          Sales Reports
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/reports}">
+          <i class="nav-icon cil-chart-line"></i>
+          Stock & Inventory Reports
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" th:href="@{/admin/reports}">
+          <i class="nav-icon cil-list-rich"></i>
+          User Activity
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

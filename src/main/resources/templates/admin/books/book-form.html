@@ -1,0 +1,218 @@
+<!doctype html>
+<html
+  lang="en"
+  th:replace="~{layout/layout ::parent(~{::title},~{::#content},~{::link},~{::script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <title th:text="${book.id == null ? 'Add New Book' : 'Edit Book'}"></title>
+  </head>
+  <body>
+    <!-- Page content -->
+    <div id="content">
+      <div class="container-lg">
+        <div class="page-header d-print-none mb-4">
+          <div class="row align-items-center">
+            <div class="col">
+              <h2 class="page-title">
+                <i class="bi bi-book"></i>
+                <span th:if="${book.id == null}">Add New Book</span>
+                <span th:unless="${book.id == null}">Edit Book</span>
+              </h2>
+            </div>
+            <div class="col-auto ms-auto">
+              <a th:href="@{/admin/books}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-wrapper">
+        <div class="container-lg">
+          <div class="row">
+            <div class="col-md-8 offset-md-2">
+              <div class="card">
+                <div class="card-body">
+                  <form 
+                    th:action="@{/admin/books/save}" 
+                    th:object="${book}" 
+                    method="post"
+                  >
+                    <!-- Hidden ID for updates -->
+                    <input type="hidden" th:field="*{id}" />
+
+                    <!-- Title -->
+                    <div class="mb-3">
+                      <label class="form-label">Book Title <span class="text-danger">*</span></label>
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        th:field="*{title}"
+                        placeholder="Enter book title"
+                        required
+                      />
+                      <small class="form-hint">The title of the book</small>
+                    </div>
+
+                    <!-- ISBN -->
+                    <div class="mb-3">
+                      <label class="form-label">ISBN <span class="text-danger">*</span></label>
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        th:field="*{isbn}"
+                        placeholder="Enter ISBN"
+                        required
+                      />
+                      <small class="form-hint">International Standard Book Number (unique)</small>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                      <label class="form-label">Description</label>
+                      <textarea 
+                        class="form-control" 
+                        th:field="*{description}"
+                        placeholder="Enter book description"
+                        rows="3"
+                      ></textarea>
+                      <small class="form-hint">Brief description of the book</small>
+                    </div>
+
+                    <!-- Author -->
+                    <div class="mb-3">
+                      <label class="form-label">Author <span class="text-danger">*</span></label>
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        th:field="*{author}"
+                        placeholder="Enter author name"
+                        required
+                      />
+                      <small class="form-hint">Name of the book author</small>
+                    </div>
+
+                    <!-- Publisher -->
+                    <div class="mb-3">
+                      <label class="form-label">Publisher</label>
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        th:field="*{publisher}"
+                        placeholder="Enter publisher name"
+                      />
+                      <small class="form-hint">Publishing company</small>
+                    </div>
+
+                    <!-- Publication Date -->
+                    <div class="mb-3">
+                      <label class="form-label">Publication Date</label>
+                      <input 
+                        type="date" 
+                        class="form-control" 
+                        th:field="*{publicationDate}"
+                      />
+                      <small class="form-hint">When the book was published</small>
+                    </div>
+
+                    <!-- Genre -->
+                    <div class="mb-3">
+                      <label class="form-label">Genre <span class="text-danger">*</span></label>
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        th:field="*{genre}"
+                        placeholder="Enter genre (e.g., Fiction, Science, History)"
+                        required
+                      />
+                      <small class="form-hint">Category of the book</small>
+                    </div>
+
+                    <!-- Reviews/Rating -->
+                    <div class="mb-3">
+                      <label class="form-label">Price/Reviews</label>
+                      <input 
+                        type="number" 
+                        class="form-control" 
+                        th:field="*{reviews}"
+                        placeholder="Enter price or rating"
+                        step="0.01"
+                      />
+                      <small class="form-hint">Price or customer rating</small>
+                    </div>
+
+                    <!-- Inventory -->
+                    <div class="mb-3">
+                      <label class="form-label">Inventory Stock</label>
+                      <input 
+                        type="number" 
+                        class="form-control" 
+                        th:field="*{inventory}"
+                        placeholder="Enter quantity in stock"
+                        min="0"
+                      />
+                      <small class="form-hint">Number of copies available</small>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="mb-3">
+                      <label class="form-label">Status</label>
+                      <select class="form-select" th:field="*{status}">
+                        <option value="">Select Status</option>
+                        <option value="true">Available</option>
+                        <option value="false">Out of Stock</option>
+                      </select>
+                      <small class="form-hint">Current availability status</small>
+                    </div>
+
+                    <!-- Active -->
+                    <div class="mb-3">
+                      <div class="form-check">
+                        <input 
+                          type="checkbox" 
+                          class="form-check-input" 
+                          th:field="*{active}"
+                          id="activeCheck"
+                        />
+                        <label class="form-check-label" for="activeCheck">
+                          Active Book
+                        </label>
+                      </div>
+                      <small class="form-hint">Check if this book should be visible to users</small>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="form-footer">
+                      <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                          <i class="bi bi-check"></i>
+                          <span th:if="${book.id == null}">Create Book</span>
+                          <span th:unless="${book.id == null}">Update Book</span>
+                        </button>
+                        <a th:href="@{/admin/books}" class="btn btn-secondary ms-auto">
+                          Cancel
+                        </a>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      console.log("Book Form Page");
+    </script>
+  </body>
+</html>

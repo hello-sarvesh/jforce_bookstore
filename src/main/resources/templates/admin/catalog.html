@@ -1,0 +1,150 @@
+<!doctype html>
+<html
+  lang="en"
+  th:replace="~{layout/layout ::parent(~{::title},~{::#content},~{::link},~{::script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <title>Catalog Management</title>
+  </head>
+  <body>
+    <!-- Page content -->
+    <div id="content">
+      <div class="container-lg">
+        <div class="page-header d-print-none mb-4">
+          <div class="row align-items-center">
+            <div class="col">
+              <h2 class="page-title">
+                <i class="bi bi-folder-check"></i> Catalog Management
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-wrapper">
+        <div class="container-lg">
+          <div class="row row-deck row-cards">
+            <!-- Categories Card -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-tag" style="font-size: 2.5rem; color: #0d6efd;"></i>
+                  </div>
+                  <h3 class="card-title text-center">Categories</h3>
+                  <p class="text-muted text-center">Manage book categories and organize your catalog</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-primary" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collections Card -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-collection" style="font-size: 2.5rem; color: #198754;"></i>
+                  </div>
+                  <h3 class="card-title text-center">Collections</h3>
+                  <p class="text-muted text-center">Create and manage book collections and bundles</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-success" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Featured Books Card -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-star" style="font-size: 2.5rem; color: #ffc107;"></i>
+                  </div>
+                  <h3 class="card-title text-center">Featured Books</h3>
+                  <p class="text-muted text-center">Set featured books on the homepage</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-warning" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pricing & Discounts -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-percent" style="font-size: 2.5rem; color: #dc3545;"></i>
+                  </div>
+                  <h3 class="card-title text-center">Pricing & Discounts</h3>
+                  <p class="text-muted text-center">Manage book pricing and promotional discounts</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-danger" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ISBN Management -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-barcode" style="font-size: 2.5rem; color: #6f42c1;"></i>
+                  </div>
+                  <h3 class="card-title text-center">ISBN Management</h3>
+                  <p class="text-muted text-center">Manage ISBN codes and editions</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-purple" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bulk Operations -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-file-earmark-arrow-up" style="font-size: 2.5rem; color: #17a2b8;"></i>
+                  </div>
+                  <h3 class="card-title text-center">Bulk Operations</h3>
+                  <p class="text-muted text-center">Import and export books in bulk</p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-info" disabled>
+                      <i class="bi bi-tools"></i> Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      console.log("Catalog Management Page");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html
+  lang="en"
+  th:replace="~{layout/layout ::parent(~{::title},~{::#content},~{::link},~{::script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- you can add single or multiple link tag -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/dashboard.css}" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <title>User</title>
+  </head>
+  <body>
+    <!-- Page content inside this -->
+    <div id="content">
+      <div class="container-lg">
+        <div class="page-header d-print-none mb-4">
+          <div class="row align-items-center">
+            <div class="col">
+              <h2 class="page-title">
+                <i class="bi bi-book"></i> Bookstore
+              </h2>
+              <p class="text-muted">Welcome to our online bookstore</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-wrapper">
+        <div class="container-lg">
+          <!-- Search Section -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <form th:action="@{/user/books}" method="get" class="row g-2 align-items-end">
+                    <div class="col-md-7">
+                      <label class="form-label">Search Books</label>
+                      <div class="input-icon">
+                        <span class="input-icon-addon">
+                          <i class="bi bi-search"></i>
+                        </span>
+                        <input 
+                          type="text" 
+                          name="keyword" 
+                          class="form-control form-control-lg" 
+                          placeholder="Search by title, author or genre..."
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Search Type</label>
+                      <select name="searchType" class="form-select form-select-lg">
+                        <option value="">All Fields</option>
+                        <option value="title">Title</option>
+                        <option value="author">Author</option>
+                        <option value="genre">Genre</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-search"></i> Search
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Books Section -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="d-flex align-items-center mb-3">
+                <h3 class="card-title mb-0">
+                  <i class="bi bi-star-fill text-warning"></i> Featured Books
+                </h3>
+                <a th:href="@{/user/books}" class="btn btn-outline-primary btn-sm ms-auto">
+                  View All <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Books Grid -->
+          <div class="row row-deck">
+            <div class="col-md-6 col-lg-4">
+              <div class="card card-md h-100">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-book-half" style="font-size: 2.5rem; color: #0d6efd;"></i>
+                  </div>
+                  <h3 class="card-title text-center">
+                    <a href="#" class="text-reset">Browse Our Collection</a>
+                  </h3>
+                  <p class="text-muted text-center">
+                    Explore thousands of books across multiple genres and categories.
+                  </p>
+                  <div class="text-center mt-4">
+                    <a th:href="@{/user/books}" class="btn btn-primary">
+                      <i class="bi bi-book-open"></i> Browse Books
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="card card-md h-100">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-gift" style="font-size: 2.5rem; color: #198754;"></i>
+                  </div>
+                  <h3 class="card-title text-center">
+                    Special Offers
+                  </h3>
+                  <p class="text-muted text-center">
+                    Check out our latest deals and discounted books.
+                  </p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-success" disabled>
+                      Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="card card-md h-100">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-bookmark-heart" style="font-size: 2.5rem; color: #dc3545;"></i>
+                  </div>
+                  <h3 class="card-title text-center">
+                    My Wishlist
+                  </h3>
+                  <p class="text-muted text-center">
+                    Save your favorite books and track their availability.
+                  </p>
+                  <div class="text-center mt-4">
+                    <button class="btn btn-danger" disabled>
+                      Coming Soon
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- you can add single or multiple scripts tag-->
+    <script>
+      console.log("User Dashboard Page");
+    </script>
+  </body>
+</html>

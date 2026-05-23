@@ -7,7 +7,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <title data-th-replace="${title}">Page</title>
+    <title th:text="${title}">Page</title>
     <!-- CSS -->
     <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
     <link
@@ -28,16 +28,15 @@ https://cdn.jsdelivr.net/npm/@coreui/coreui@5.7.1/dist/css/coreui.min.css
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
-    <th:block data-th-replace="${link}"></th:block>
+    <th:block th:replace="${link}"></th:block>
   </head>
   <body>
     <!-- common header -->
     <div id="alert"></div>
 
     <!-- Sidebar -->
-     <!-- TODO: Role base side bar display add this condition-->
-    <th:block th:replace="~{layout/fragments/adminSidebar :: adminSidebar}"></th:block>
-    <th:block th:replace="~{layout/fragments/userSidebar :: userSidebar}"></th:block>
+    <th:block th:if="${isAdmin}" th:replace="~{layout/fragments/adminSidebar :: sidebar}"></th:block>
+    <th:block th:if="${not isAdmin}" th:replace="~{layout/fragments/userSidebar :: sidebar}"></th:block>
 
     <!-- Main wrapper -->
     <div class="wrapper d-flex flex-column min-vh-100 bg-light">
@@ -56,7 +55,7 @@ https://cdn.jsdelivr.net/npm/@coreui/coreui@5.7.1/dist/css/coreui.min.css
             ☰
           </button>
 
-          <span class="fw-bold">Task Vision</span>
+          <span class="fw-bold">JForce BookStore</span>
         </div>
       </header>
 

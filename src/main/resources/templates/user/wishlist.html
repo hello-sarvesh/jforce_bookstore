@@ -1,0 +1,114 @@
+<!doctype html>
+<html
+  lang="en"
+  th:replace="~{layout/layout ::parent(~{::title},~{::#content},~{::link},~{::script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <title>My Wishlist</title>
+  </head>
+  <body>
+    <!-- Page content -->
+    <div id="content">
+      <div class="container-lg">
+        <div class="page-header d-print-none mb-4">
+          <div class="row align-items-center">
+            <div class="col">
+              <h2 class="page-title">
+                <i class="bi bi-bookmark-heart"></i> My Wishlist
+              </h2>
+            </div>
+            <div class="col-auto ms-auto d-print-none">
+              <a th:href="@{/user/books}" class="btn btn-outline-primary d-none d-sm-inline-block">
+                <i class="bi bi-plus"></i> Add More Books
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-wrapper">
+        <div class="container-lg">
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body text-center py-5">
+                  <i class="bi bi-bookmark-heart" style="font-size: 3rem; color: #dc3545;"></i>
+                  <p class="text-muted mt-3">
+                    Your wishlist is empty. Add books to save them for later!
+                  </p>
+                  <a th:href="@{/user/books}" class="btn btn-primary mt-3">
+                    <i class="bi bi-book"></i> Browse Books
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample Wishlist Items (commented out for now) -->
+          <div class="row mt-4" style="display: none;">
+            <div class="col-12">
+              <h3 class="card-title mb-3">Wishlist Items</h3>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <div class="card card-md h-100">
+                <div class="card-body">
+                  <h3 class="card-title">Sample Book Title</h3>
+                  <p class="text-muted">By Sample Author</p>
+                  <p class="text-muted text-truncate-2">Sample book description goes here.</p>
+                  <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-primary flex-grow-1">
+                      <i class="bi bi-bag-plus"></i> Add to Cart
+                    </button>
+                    <button class="btn btn-outline-danger">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wishlist Stats -->
+          <div class="row mt-4">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <h3 class="card-title mb-3">Wishlist Stats</h3>
+                  <div class="row">
+                    <div class="col-md-3 text-center">
+                      <p class="text-muted mb-1">Total Items</p>
+                      <h3>0</h3>
+                    </div>
+                    <div class="col-md-3 text-center">
+                      <p class="text-muted mb-1">In Stock</p>
+                      <h3>0</h3>
+                    </div>
+                    <div class="col-md-3 text-center">
+                      <p class="text-muted mb-1">Out of Stock</p>
+                      <h3>0</h3>
+                    </div>
+                    <div class="col-md-3 text-center">
+                      <p class="text-muted mb-1">Total Value</p>
+                      <h3>$0</h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      console.log("My Wishlist Page");
+    </script>
+  </body>
+</html>

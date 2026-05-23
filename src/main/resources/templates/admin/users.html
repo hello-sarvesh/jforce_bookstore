@@ -1,0 +1,131 @@
+<!doctype html>
+<html
+  lang="en"
+  th:replace="~{layout/layout ::parent(~{::title},~{::#content},~{::link},~{::script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <title>User Management</title>
+  </head>
+  <body>
+    <!-- Page content -->
+    <div id="content">
+      <div class="container-lg">
+        <div class="page-header d-print-none mb-4">
+          <div class="row align-items-center">
+            <div class="col">
+              <h2 class="page-title">
+                <i class="bi bi-people"></i> User Management
+              </h2>
+            </div>
+            <div class="col-auto ms-auto d-print-none">
+              <a th:href="@{/admin/user-management/new}" class="btn btn-primary d-none d-sm-inline-block">
+                <i class="bi bi-plus"></i> Add New User
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-wrapper">
+        <div class="container-lg">
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="table-responsive">
+                  <table class="table card-table table-vcenter">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th class="w-1">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>
+                          <div class="text-truncate">
+                            <a href="#">admin_user</a>
+                          </div>
+                        </td>
+                        <td class="text-muted">admin@bookstore.com</td>
+                        <td>
+                          <span class="badge bg-primary">Admin</span>
+                        </td>
+                        <td>
+                          <span class="badge bg-success">Active</span>
+                        </td>
+                        <td>
+                          <div class="btn-list flex-nowrap">
+                            <a href="#" class="btn btn-sm btn-icon btn-ghost-primary" title="Edit">
+                              <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="#" class="btn btn-sm btn-icon btn-ghost-danger" title="Delete">
+                              <i class="bi bi-trash"></i>
+                            </a>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="text-center text-muted py-4">
+                <p><i class="bi bi-info-circle"></i> More users will appear here as you register them</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Roles & Permissions -->
+          <div class="row mt-4">
+            <div class="col-12">
+              <h3 class="card-title mb-3">Roles & Permissions</h3>
+            </div>
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">Admin Role</h5>
+                  <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> View all users</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Manage books</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Manage inventory</li>
+                    <li><i class="bi bi-check-circle text-success"></i> View reports</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Manage users</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">User Role</h5>
+                  <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> Browse books</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Search books</li>
+                    <li><i class="bi bi-check-circle text-success"></i> View book details</li>
+                    <li><i class="bi bi-x-circle text-danger"></i> Manage catalog</li>
+                    <li><i class="bi bi-x-circle text-danger"></i> View reports</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      console.log("User Management Page");
+    </script>
+  </body>
+</html>

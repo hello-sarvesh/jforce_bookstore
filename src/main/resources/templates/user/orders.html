@@ -1,0 +1,136 @@
+<!doctype html>
+<html
+  lang="en"
+  th:replace="~{layout/layout ::parent(~{::title},~{::#content},~{::link},~{::script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <title>My Orders</title>
+  </head>
+  <body>
+    <!-- Page content -->
+    <div id="content">
+      <div class="container-lg">
+        <div class="page-header d-print-none mb-4">
+          <div class="row align-items-center">
+            <div class="col">
+              <h2 class="page-title">
+                <i class="bi bi-bag"></i> My Orders
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-wrapper">
+        <div class="container-lg">
+          <!-- Order Filters -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <form class="row g-2">
+                    <div class="col-md-3">
+                      <select class="form-select">
+                        <option>All Orders</option>
+                        <option>Pending</option>
+                        <option>Processing</option>
+                        <option>Shipped</option>
+                        <option>Delivered</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <input type="date" class="form-control" placeholder="From Date">
+                    </div>
+                    <div class="col-md-3">
+                      <input type="date" class="form-control" placeholder="To Date">
+                    </div>
+                    <div class="col-md-3">
+                      <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-funnel"></i> Filter
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders List -->
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <div class="text-center py-5">
+                    <i class="bi bi-inbox" style="font-size: 3rem; color: #999;"></i>
+                    <p class="text-muted mt-3">
+                      You haven't placed any orders yet.
+                    </p>
+                    <a th:href="@{/user/books}" class="btn btn-primary mt-3">
+                      <i class="bi bi-book"></i> Browse Books
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample Order Card (commented out for now) -->
+          <div class="row mt-4" style="display: none;">
+            <div class="col-12">
+              <div class="card mb-3">
+                <div class="card-header">
+                  <div class="row align-items-center">
+                    <div class="col">
+                      <h3 class="card-title">Order #ORD-001</h3>
+                    </div>
+                    <div class="col-auto">
+                      <span class="badge bg-success">Delivered</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table card-table table-vcenter mb-0">
+                    <thead>
+                      <tr>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Sample Book</td>
+                        <td>Sample Author</td>
+                        <td>1</td>
+                        <td>$19.99</td>
+                        <td>$19.99</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card-footer text-end">
+                  <button class="btn btn-outline-primary">
+                    <i class="bi bi-receipt"></i> View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      console.log("My Orders Page");
+    </script>
+  </body>
+</html>
