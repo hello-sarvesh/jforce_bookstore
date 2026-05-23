@@ -17,3 +17,16 @@ password: admin
 
 username: sarvesh
 password: sarvesh
+
+see images inside folder doc/
+
+![Login](doc/Screenshot%202026-05-23%20135901.png)   
+![Register](doc/Screenshot%202026-05-23%20135912.png)   
+![](doc/Screenshot%202026-05-23%20135940.png)   
+![](doc/Screenshot%202026-05-23%20135951.png)   
+![](doc/Screenshot%202026-05-23%20140010.png)   
+![](doc/Screenshot%202026-05-23%20140023.png)   
+![](doc/Screenshot%202026-05-23%20140051.png)   
+![](doc/Screenshot%202026-05-23%20140105.png)   
+![](doc/Screenshot%202026-05-23%20140216.png)   
+![](doc/Screenshot%202026-05-23%20140356.png)   
