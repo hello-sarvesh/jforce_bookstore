@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sidebar</title>
+  </head>
+  <body>
+    <th:block th:fragment="sidebar">
+      <div class="sidebar sidebar-dark sidebar-fixed" id="sidebar">
+        <div class="sidebar-brand d-none d-md-flex">
+          <span class="sidebar-brand-full">Admin Book Store</span>
+        </div>
+
+        <ul class="sidebar-nav" data-coreui="navigation">
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/}">
+              <i class="nav-icon cil-speedometer"></i>
+              Cetalog Management
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/}">
+              <i class="nav-icon cil-speedometer"></i>
+              User Management
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/}">
+              <i class="nav-icon cil-speedometer"></i>
+              Inventory Management
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/}">
+              <i class="nav-icon cil-speedometer"></i>
+              Reports
+            </a>
+          </li>
+        </ul>
+      </div>
+    </th:block>
+  </body>
+</html>
